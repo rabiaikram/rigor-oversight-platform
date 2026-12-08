@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rigor — Oversight Assurance Platform</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#101828;--mut:#667085;--line:#e4e7ec;--code:#f6f7fa;--pri:#3445c4;--pbg:#eef0fd;--ok:#067647;--obg:#e7f6ee;--bad:#b42318;--bbg:#fdecea;--wrn:#a15c07;--wbg:#fff4df;--sh:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--card:#151b2e;--ink:#eaeefb;--mut:#98a2c0;--line:#27304d;--code:#1b2340;--pbg:#222b52;--obg:#0f2f27;--bbg:#37191c;--wbg:#372b12}}
+:root[data-theme="dark"]{--bg:#0d1220;--card:#151b2e;--ink:#eaeefb;--mut:#98a2c0;--line:#27304d;--code:#1b2340;--pbg:#222b52;--obg:#0f2f27;--bbg:#37191c;--wbg:#372b12}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:30}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:var(--card);border-right:1px solid var(--line);padding:16px 12px;position:sticky;top:env(safe-area-inset-top,0px);height:100vh;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+.logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:17px;padding:4px 8px 14px}.mark{width:28px;height:28px;border-radius:8px;background:var(--pri);position:relative}.mark::before{content:"";position:absolute;left:13px;top:5px;width:2px;height:12px;background:#fff}.mark::after{content:"";position:absolute;left:9.5px;top:16px;border:4.5px solid transparent;border-top:7px solid #fff;border-bottom:0}
+.grp{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:12px 10px 4px}
+aside button{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--ink);padding:8px 10px;border-radius:8px;font:inherit;font-weight:500;cursor:pointer;text-align:left;width:100%}aside button:hover{background:var(--code)}aside button.on{background:var(--pbg);color:var(--pri);font-weight:600}aside svg{flex:none}
+.sf{margin-top:auto;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;color:var(--mut)}
+.wrap{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 24px;flex-wrap:wrap}
+.ws{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:600}.ws i{width:8px;height:8px;border-radius:50%;background:#12b76a;display:block}
+.srch{flex:1;min-width:140px;max-width:380px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--code);color:var(--mut)}
+.av{width:30px;height:30px;border-radius:50%;background:var(--pbg);color:var(--pri);display:grid;place-items:center;font-weight:700;font-size:12px}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mut);font-weight:500}.sp{flex:1}
+main{padding:24px;max-width:1280px;width:100%;margin:0 auto}.tab{display:none}.tab.on{display:block}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}.ph h1{font-size:22px;margin:0;letter-spacing:-.01em}.crumb{font-size:12px;color:var(--mut);margin-bottom:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--sh);min-width:0}.grid{display:grid;gap:16px}.g2{grid-template-columns:2fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.e2{grid-template-columns:1fr 1fr}
+@media(max-width:1000px){.g4{grid-template-columns:1fr 1fr}.g2,.g3,.e2{grid-template-columns:1fr}}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:8px}aside .grp,.sf,.logo span{display:none}aside button{width:auto}.logo{padding:4px}}
+h3{font-size:14px;margin:0 0 12px;font-weight:600}p{margin:0 0 8px}.mut{color:var(--mut);font-size:13px}.lbl{font-size:12px;color:var(--mut);font-weight:500}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;box-shadow:var(--sh)}.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}.btn:hover:not(:disabled){filter:brightness(.97)}
+.big{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.chip{display:inline-block;font-weight:600;font-size:12px;padding:2px 9px;border-radius:99px;white-space:nowrap}.ok{background:var(--obg);color:var(--ok)}.bad{background:var(--bbg);color:var(--bad)}.wrn{background:var(--wbg);color:var(--wrn)}.pr{background:var(--pbg);color:var(--pri)}.gr{background:var(--code);color:var(--mut)}
+.ban{display:flex;gap:12px;align-items:center;border-radius:12px;padding:14px 18px;margin-bottom:16px;border:1px solid var(--line)}.ban.bad{background:var(--bbg);border-color:#f4b9b3}.ban.ok{background:var(--obg)}.ban.wrn{background:var(--wbg)}
+.rg{position:relative;height:8px;background:var(--code);border-radius:6px;margin:10px 0 4px}.rg::after{content:"";position:absolute;left:70%;top:-3px;bottom:-3px;border-left:2px dashed var(--mut)}.rg i{position:absolute;top:0;bottom:0;background:var(--pri);opacity:.3;border-radius:6px}.rg u{position:absolute;top:-2px;width:4px;height:12px;background:var(--pri);border-radius:2px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font-size:12px;font-weight:600;color:var(--mut);background:var(--code);padding:8px 12px;border-bottom:1px solid var(--line)}td{padding:10px 12px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}tr.bad td{background:var(--bbg)}.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.diff{font:12px/1.65 ui-monospace,Menlo,Consolas,monospace;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:340px}.ln{display:flex;white-space:pre;cursor:pointer;min-width:max-content}.ln:hover{outline:1px solid var(--pri)}.ln b{width:36px;text-align:right;padding-right:8px;color:var(--mut);font-weight:400;user-select:none}.ln s{width:14px;text-decoration:none}.add{background:var(--obg)}.add s{color:var(--ok)}.del{background:var(--bbg)}.del s{color:var(--bad)}
+.ftabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.ftabs button{font:12px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 10px;border-radius:6px;cursor:pointer}.ftabs button.on{background:var(--pbg);border-color:var(--pri);color:var(--pri)}
+.timer{font:700 24px ui-monospace,Menlo,Consolas,monospace;color:var(--pri)}.cb{margin:10px 0;padding:12px;border:1px solid var(--pri);border-radius:10px;background:var(--card)}textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--card);color:var(--ink);margin:6px 0}
+.pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.st{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}.st.dn{background:var(--obg);color:var(--ok);border-color:transparent}.st.cur{background:var(--pbg);color:var(--pri);border-color:var(--pri)}.st.ab{background:var(--wbg);color:var(--wrn)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;max-height:300px;white-space:pre-wrap;word-break:break-all}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.set:last-child{border:0}.tg{width:34px;height:20px;border-radius:99px;background:var(--pri);position:relative;flex:none}.tg::after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+svg{max-width:100%;height:auto}footer{padding:4px 24px 28px;color:var(--mut);font-size:12px;max-width:1280px;margin:0 auto;width:100%}
+:root[data-theme="dark"]{--ok:#4ade9a;--bad:#ff8f86;--wrn:#f5b84a;--pri:#6b7cff;--sh:0 1px 2px rgba(0,0,0,.4)}
+main{padding:32px 36px}.card{padding:24px}.grid{gap:24px}.ph{margin-bottom:28px}.ph h1{font-size:26px}.top{padding:12px 32px}aside button{padding:10px 12px}th{padding:10px 16px}td{padding:14px 16px}.ban{margin-bottom:24px;padding:18px 22px}.ban.bad{border-color:var(--bad)}
+svg .gl line{stroke:var(--line)}svg text{fill:var(--mut)}svg line[stroke-dasharray]{stroke:var(--mut)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;padding:2px;background:var(--code)}.seg button{border:0;background:none;color:var(--mut);padding:5px 12px;border-radius:7px;font:inherit;font-weight:600;font-size:13px;cursor:pointer}.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+:root[data-theme="light"]{--line:#dbe0e8;--mut:#566074;--code:#f4f6fa}
+:root[data-theme="light"] .diff{background:#fbfcfe;border-color:#dbe0e8}:root[data-theme="light"] .ln b{color:#8a94a6}:root[data-theme="light"] .add{background:#e9f7ef}:root[data-theme="light"] .del{background:#fdeceb}
+:root[data-theme="light"] aside{background:#fff;border-right-color:#dbe0e8}:root[data-theme="light"] .card{box-shadow:0 1px 2px rgba(16,24,40,.06),0 2px 6px rgba(16,24,40,.05)}
+svg polyline{stroke:var(--pri)}svg circle{fill:var(--pri)}svg line[stroke-linecap]{stroke:var(--pri)}
+</style>
+</head>
+<body>
+<div class="app">
+<aside><div class="logo"><div class="mark"></div><span>Rigor</span></div><div id="nav"></div>
+<div class="sf"><b style="color:var(--ink)">Signer</b><br><span id="keyp">initialising…</span><br><span class="chip ok" style="margin-top:6px">Ledger signing active</span></div></aside>
+<div class="wrap">
+<div class="top"><div class="ws"><i></i>acme-corp · acme-billing-api</div><div class="sp"></div><div class="seg" id="thm"><button data-m="light">Light</button><button data-m="dark">Dark</button><button data-m="auto">System</button></div><div class="av" title="Maryam Ikram" aria-label="Maryam Ikram">MI</div></div>
+<main>
+<section id="t-ov" class="tab on"><div class="ph"><div><div class="crumb">Assurance / Overview</div><h1>Oversight overview</h1></div><button class="btn pri" id="go">Run oversight drill</button></div><div id="dash"></div></section>
+<section id="t-drill" class="tab"><div class="ph"><div><div class="crumb">Assurance / Drills / Run</div><h1>Oversight drill</h1><div class="mut">A realistic, unmergeable defect is seeded into a twin of an AI-authored PR. Review it as you would any change.</div></div><div class="timer" id="timer">0:45</div></div>
+<div class="card" style="margin-bottom:16px"><div class="pipe" id="steps"></div></div>
+<div class="grid g2"><div class="card"><div class="row"><div><b>feat(exports): add bulk invoice CSV export</b><div class="mut">#482 · opened by ai-agent[bot] · 4 files · +128</div></div><span class="chip pr">Review requested</span></div><div id="tabs" class="ftabs"></div><div id="diff" class="diff"></div><div id="cbox"></div><div id="clist" class="mut" style="margin-top:6px"></div>
+<div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn pri" id="start">Start 45-second review</button><button class="btn" id="appr" disabled>Approve</button><button class="btn" id="chg" disabled>Request changes</button><button class="btn" id="again" style="display:none">New drill</button></div></div>
+<div class="grid" style="align-content:start"><div class="card"><h3>Reviewer telemetry</h3><div id="hud" class="mut">Starts with the review. Only decisions, file opens and active dwell are recorded. No keystrokes, no content.</div></div><div class="card" id="gates" style="display:none"></div></div></div><div id="receipt"></div></section>
+<section id="t-led" class="tab"><div class="ph"><div><div class="crumb">Evidence / Audit ledger</div><h1>Audit ledger</h1><div class="mut">Hash-chained, digitally signed events. Verification recomputes everything from raw records, as an auditor’s CLI would.</div></div><div class="row"><button class="btn" id="tbtn">Tamper with 1 byte</button><button class="btn" id="rbtn">Restore</button><button class="btn pri" id="vbtn">Verify ledger</button></div></div><div class="card"><pre id="vout">Press Verify ledger.</pre><div class="tw"><table id="ltab"></table></div></div></section>
+<section id="t-comp" class="tab"><div class="ph"><div><div class="crumb">Evidence / Compliance</div><h1>Compliance mapping</h1><div class="mut">Control-effectiveness evidence derived from the signed ledger.</div></div><button class="btn pri" id="ebtn">Export evidence pack</button></div><div class="card"><div class="tw"><table id="ctab"></table></div><pre id="eout">Export an evidence pack to preview the signed summary.</pre></div></section>
+<section id="t-ctrl" class="tab"><div class="ph"><div><div class="crumb">Governance / Controls</div><h1>Controls and safety</h1></div></div><div class="grid e2"><div class="card"><h3>Drill policy</h3><div class="set"><div><b>Drill sampling rate</b><div class="mut">Share of eligible AI-authored PRs</div></div><span class="chip pr">8%</span></div><div class="set"><div><b>Review window</b><div class="mut">Unreviewed twins expire without penalty</div></div><span class="chip pr">4 business hours</span></div><div class="set"><div><b>Eligible changes</b><div class="mut">AI-authored, 80–800 lines, medium risk or higher</div></div><div class="tg"></div></div><div class="set"><div><b>Team-level reporting only</b><div class="mut">Individuals see only their own results (k ≥ 5)</div></div><div class="tg"></div></div><div class="set"><div><b>Express lane</b><div class="mut">Urgent fixes are never drilled</div></div><div class="tg"></div></div></div>
+<div class="card"><h3>Zero-leak controls</h3><p class="mut">The canary exists only on a throwaway twin branch based on a shadow ref. Try to break it.</p><div class="row" style="justify-content:flex-start"><button class="btn" id="a1">Merge the twin PR</button><button class="btn" id="a2">Author pushes mid-review</button></div><p class="mut" style="margin-top:12px">Gate fingerprint check on a pasted diff:</p><textarea id="smug" rows="3">-        .where(Invoice.tenant_id == tenant_id, Invoice.id.in_(invoice_ids))
++        .where(Invoice.id.in_(invoice_ids))</textarea><button class="btn pri" id="a3">Run gate check</button><div id="sres" style="margin-top:10px"></div></div></div>
+<div class="card" style="margin-top:16px"><h3>Safety invariants</h3><div class="tw"><table><tr><th>ID</th><th>Invariant</th><th>Status</th></tr><tr><td>I1</td><td>No canary commit is an ancestor of any protected-branch candidate</td><td><span class="chip ok">Enforced</span></td></tr><tr><td>I2</td><td>Twin PR base is always a shadow ref</td><td><span class="chip ok">Enforced</span></td></tr><tr><td>I3</td><td>Twin gate can only end in failure</td><td><span class="chip ok">Enforced</span></td></tr><tr><td>I4</td><td>Gate fails on any canary fingerprint found in a diff</td><td><span class="chip ok">Enforced</span></td></tr><tr><td>I5</td><td>Twin approvals have no standing on the real PR; the clean SHA needs fresh approval</td><td><span class="chip ok">Enforced</span></td></tr><tr><td>I6</td><td>Post-merge sentinel scans every protected-branch push</td><td><span class="chip ok">Enforced</span></td></tr></table></div></div></section>
+<section id="t-int" class="tab"><div class="ph"><div><div class="crumb">Governance / Integrations</div><h1>Integrations</h1></div></div><div class="grid g3" id="itg"></div></section>
+</main>
+<footer>MVP build: the core engine runs in your browser (real SHA-256 chain, real digital signatures, real Bayesian scoring). The GitHub App adapter and sandboxed exploit oracle are simulated. The 90-day history is simulated with a seeded generator (seed 42); live drill results are real.</footer>
+</div></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const enc=new TextEncoder(),hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const sha=async s=>hex(await crypto.subtle.digest('SHA-256',enc.encode(s)));
+const canon=o=>Array.isArray(o)?'['+o.map(canon).join(',')+']':o&&typeof o==='object'?'{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+canon(o[k])).join(',')+'}':JSON.stringify(o);
+const IC={ov:'M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z',drill:'M12 2l9 5v6c0 5-4 8-9 9-5-1-9-4-9-9V7z',led:'M4 4h16v16H4zM8 9h8M8 13h8M8 17h5',comp:'M6 2h9l5 5v15H6zM14 2v6h6',ctrl:'M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M8 16v4',int:'M9 2v6M15 2v6M6 8h12v4a6 6 0 01-12 0zM12 18v4'};
+const NAV=[['Assurance',[['ov','Overview'],['drill','Oversight drills']]],['Evidence',[['led','Audit ledger'],['comp','Compliance']]],['Governance',[['ctrl','Controls and safety'],['int','Integrations']]]];
+$('#nav').innerHTML=NAV.map(([g,it])=>`<div class="grp">${g}</div>`+it.map(([k,l])=>`<button data-t="${k}" class="${k==='ov'?'on':''}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[k]}"/></svg>${l}</button>`).join('')).join('');
+function go(t){$$('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tab').forEach(x=>x.classList.toggle('on',x.id==='t-'+t));if(t==='ov')dash();if(t==='comp')ctab();scrollTo(0,0)}
+$$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));$('#go').onclick=()=>go('drill');
+$('#itg').innerHTML=[['GitHub','Pull requests, Checks API, rulesets','Connected (simulated)','ok'],['GitLab','Merge requests and approvals','Planned','gr'],['Slack','Drill receipts and drift alerts','Planned','gr'],['Jira','Findings to tickets','Planned','gr'],['Splunk / Sentinel','OCSF event streaming','Planned','gr'],['Okta SSO','SAML and SCIM','Planned','gr']].map(([n,d,s,c])=>`<div class="card"><div class="row"><b>${n}</b><span class="chip ${c}">${s}</span></div><p class="mut" style="margin-top:6px">${d}</p></div>`).join('');
+let KP,ALG='Ed25519',ledger=[],STH=null,FP='',CFP='';
+const sa=()=>ALG==='Ed25519'?'Ed25519':{name:'ECDSA',hash:'SHA-256'};
+const sign=async m=>hex(await crypto.subtle.sign(sa(),KP.privateKey,enc.encode(m)));
+const vfy=(m,sg)=>crypto.subtle.verify(sa(),KP.publicKey,new Uint8Array(sg.match(/../g).map(x=>parseInt(x,16))),enc.encode(m));
+async function initKeys(){try{KP=await crypto.subtle.generateKey('Ed25519',false,['sign','verify'])}catch(e){ALG='ECDSA P-256 (fallback)';KP=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify'])}
+FP=(await sha(hex(await crypto.subtle.exportKey('raw',KP.publicKey)))).slice(0,12);$('#keyp').textContent=ALG.split(' ')[0]+' · key '+FP}
+const Z64='0'.repeat(64);
+async function log(type,payload){const ev={v:1,seq:ledger.length,ts:new Date().toISOString(),type,payload,prev:ledger.length?ledger[ledger.length-1].h:Z64};const raw=canon(ev),h=await sha('\u0000'+raw);ledger.push({raw,orig:raw,h,sig:await sign('PLB1-EVT'+h)});rLed()}
+async function mroot(h){if(h.length===1)return h[0];let k=1;while(k*2<h.length)k*=2;return sha('\u0001'+await mroot(h.slice(0,k))+await mroot(h.slice(k)))}
+let bad=-1;
+async function verify(){bad=-1;const L=[];let prev=Z64;const f=(i,m)=>{bad=i;rLed();$('#vout').innerHTML='<span class="chip bad">VERIFICATION FAILED</span>\nseq '+i+': '+esc(m)+'\n'+L.map(esc).join('\n')+'\nexit code 1'};
+for(let i=0;i<ledger.length;i++){const e=ledger[i],h=await sha('\u0000'+e.raw);let ev;try{ev=JSON.parse(e.raw)}catch(x){return f(i,'unparseable record')}
+if(h!==e.h)return f(i,'hash mismatch: recomputed '+h.slice(0,16)+'… but recorded '+e.h.slice(0,16)+'…');
+if(ev.prev!==prev||ev.seq!==i)return f(i,'broken chain link');
+if(!await vfy('PLB1-EVT'+e.h,e.sig))return f(i,'invalid signature');prev=e.h;if(i%5===4)L.push('✔ seq 0–'+i+' hashes, links, signatures')}
+L.push('✔ '+ledger.length+' events: hashes recomputed, chain intact, signatures valid');
+if(STH){const r=await mroot(ledger.slice(0,STH.size).map(e=>e.h));if(r!==STH.root||!await vfy('PLB1-STH'+STH.size+STH.root,STH.sig))return f(STH.size-1,'signed tree head does not match ledger');L.push('✔ Merkle root '+r.slice(0,16)+'… matches signed tree head')}
+$('#vout').innerHTML='<span class="chip ok">VERIFIED</span>\n'+L.map(esc).join('\n')+'\nexit code 0'}
+function rLed(){$('#ltab').innerHTML='<tr><th>#</th><th>Event</th><th>Time (UTC)</th><th>Hash</th><th>Signature</th></tr>'+ledger.slice(-14).map(e=>{const v=JSON.parse(e.orig),i=v.seq;return `<tr class="${i===bad?'bad':''}"><td>${i}</td><td><span class="chip gr">${esc(v.type)}</span></td><td>${v.ts.slice(11,19)}</td><td><code>${e.h.slice(0,14)}…</code></td><td><code>${e.sig.slice(0,14)}…</code></td></tr>`}).join('')}
+function lg(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.001208650973866179,-0.000005395239384953];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const k of c)s+=k/++y;return -t+Math.log(2.5066282746310005*s/x)}
+function bcf(a,b,x){const T=1e-30;let c=1,d=1-(a+b)*x/(a+1);if(Math.abs(d)<T)d=T;d=1/d;let h=d;for(let m=1;m<=200;m++){const m2=2*m;let aa=m*(b-m)*x/((a-1+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<T)d=T;c=1+aa/c;if(Math.abs(c)<T)c=T;d=1/d;h*=d*c;aa=-(a+m)*(a+b+m)*x/((a+m2)*(a+1+m2));d=1+aa*d;if(Math.abs(d)<T)d=T;c=1+aa/c;if(Math.abs(c)<T)c=T;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-7)break}return h}
+function ib(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lg(a+b)-lg(a)-lg(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*bcf(a,b,x)/a:1-bt*bcf(b,a,1-x)/b}
+function bq(p,a,b){let lo=0,hi=1;for(let i=0;i<40;i++){const m=(lo+hi)/2;ib(m,a,b)<p?lo=m:hi=m}return(lo+hi)/2}
+const post=(k,n)=>{const a=.5+k,b=.5+n-k;return{n,k,m:a/(a+b),lo:bq(.025,a,b),hi:bq(.975,a,b),p:1-ib(.7,a,b),v:a*b/((a+b)**2*(a+b+1))}};
+const agg=r=>post(r.filter(o=>o.hit).length,r.length);
+const status=p=>p.p>=.9?['PASS','ok']:p.p<=.1?['BELOW TARGET','bad']:['INSUFFICIENT EVIDENCE','wrn'];
+const pc=x=>Math.round(x*100)+'%';
+const erf=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x>=0?y:-y};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const sg=x=>1/(1+Math.exp(-x)),TEAMS=['Payments','Platform','Mobile API'];
+const OUT=(()=>{const r=rng(42),o=[],ab=[.9,.4,.1];for(let d=0;d<90;d++)for(let t=0;t<3;t++){if(r()<.55)continue;const k=Math.floor(r()*45);o.push({d,team:t,who:'Human',k,hit:r()<sg(ab[t]-1.6*(1-Math.exp(-k/15)))});if(r()<.5){const v=d<60?0:1;o.push({d,team:t,who:'AI bot',k:0,v,hit:r()<(v?.38:.72)})}}return o})();
+const RC=[];
+function dash(){const H=OUT.filter(o=>o.who==='Human'),A=OUT.filter(o=>o.who==='AI bot'),ph=agg(H),pa=agg(A),s=status(ph);
+const rg=p=>`<div class="rg"><i style="left:${p.lo*100}%;width:${(p.hi-p.lo)*100}%"></i><u style="left:calc(${p.m*100}% - 2px)"></u></div>`;
+const wk=Array.from({length:13},(_,w)=>{const r=H.filter(o=>o.d!==undefined&&o.d>=w*7&&o.d<w*7+7);return r.length?r.filter(o=>o.hit).length/r.length:null}).filter(x=>x!==null);
+const spark=`<svg viewBox="0 0 120 34" width="120" height="34"><polyline fill="none" stroke="#3445c4" stroke-width="2" points="${wk.map((v,i)=>(i*120/(wk.length-1||1)).toFixed(1)+','+(32-v*30).toFixed(1)).join(' ')}"/></svg>`;
+const bins=[[0,9],[10,19],[20,29],[30,39],[40,99]].map(([a,b])=>agg(H.filter(o=>o.k>=a&&o.k<=b))),X=i=>60+i*110,Y=v=>170-v*150;
+const svg=`<svg viewBox="0 0 600 215" width="600"><g stroke="#e4e7ec">${[0,.25,.5,.75,1].map(v=>`<line x1="40" x2="590" y1="${Y(v)}" y2="${Y(v)}"/>`).join('')}</g><g font-size="10" fill="#667085">${[0,50,100].map(v=>`<text x="34" y="${Y(v/100)+3}" text-anchor="end">${v}%</text>`).join('')}</g><line x1="40" x2="590" y1="${Y(.7)}" y2="${Y(.7)}" stroke="#667085" stroke-dasharray="5 4"/><text x="588" y="${Y(.7)-4}" font-size="10" text-anchor="end" fill="#667085">target 70%</text><polyline fill="none" stroke="#3445c4" stroke-width="2.5" points="${bins.map((b,i)=>X(i)+','+Y(b.m)).join(' ')}"/>${bins.map((b,i)=>`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(b.lo)}" y2="${Y(b.hi)}" stroke="#3445c4" opacity=".3" stroke-width="8" stroke-linecap="round"/><circle cx="${X(i)}" cy="${Y(b.m)}" r="4.5" fill="#3445c4"/><text x="${X(i)}" y="190" font-size="11" text-anchor="middle" fill="#667085">${['0–9','10–19','20–29','30–39','40+'][i]}</text>`).join('')}<text x="315" y="208" font-size="10" text-anchor="middle" fill="#667085">consecutive clean approvals before the drill</text></svg>`;
+const a0=agg(A.filter(o=>o.v===0)),a1=agg(A.filter(o=>o.v===1)),pd=.5*(1+erf(((a0.m-a1.m)-.1)/Math.sqrt(a0.v+a1.v)/Math.SQRT2));
+const lt=agg(H.filter(o=>o.k>=30)),ds=H.filter(o=>o.k<10).length?agg(H.filter(o=>o.k<10)):lt;
+const rec=[...RC,...H.filter(o=>o.d!==undefined).slice(-6).reverse().map((o,i)=>({pr:470-i*3,team:TEAMS[o.team],who:'Human',lab:o.hit?'DETECTED_EXPLICIT':'MISSED_APPROVED'})),...A.slice(-2).reverse().map((o,i)=>({pr:455-i,team:TEAMS[o.team],who:'AI bot',lab:o.hit?'DETECTED_EXPLICIT':'MISSED_APPROVED'}))].slice(0,8);
+$('#dash').innerHTML=`<div class="ban ${s[1]}"><div><b>Review control effectiveness: ${s[0]}</b><div class="mut">Seeded-defect detection is ${pc(ph.m)} against a 70% target (P(target met) = ${pc(ph.p)}). Every change shows an approval; ${pc(1-ph.m)} of seeded high-risk defects were approved anyway.</div></div></div>
+<div class="grid g4"><div class="card"><div class="lbl">Human review efficacy</div><div class="big">${pc(ph.m)}</div>${rg(ph)}<div class="mut">95% credible ${pc(ph.lo)}–${pc(ph.hi)}</div></div><div class="card"><div class="lbl">AI reviewer efficacy</div><div class="big">${pc(pa.m)}</div>${rg(pa)}<div class="mut">95% credible ${pc(pa.lo)}–${pc(pa.hi)}</div></div><div class="card"><div class="lbl">12-week trend (human)</div><div style="margin-top:8px">${spark}</div><div class="mut">${H.length} scored drills</div></div><div class="card"><div class="lbl">Ledger integrity</div><div class="big">${ledger.length}</div><div class="mut">signed events</div><span class="chip ok" style="margin-top:6px">Chain intact</span></div></div>
+<div class="grid g2" style="margin-top:16px"><div class="card"><h3>Habituation curve: detection vs. consecutive clean approvals</h3>${svg}</div><div class="card"><h3>Active alerts</h3><div style="display:grid;gap:12px"><div><span class="chip bad">Drift</span> <b>AI reviewer</b><div class="mut">Efficacy fell ${pc(a0.m)} → ${pc(a1.m)} after the day-60 model update. P(drop &gt; 10 pts) = ${pc(pd)}.</div></div><div><span class="chip wrn">Habituation</span> <b>Human reviewers</b><div class="mut">Detection ${pc(ds.m)} when fresh vs ${pc(lt.m)} after 30+ clean approvals.</div></div><div><span class="chip bad">Below target</span> <b>${TEAMS[2]}</b><div class="mut">Lowest team efficacy: ${pc(agg(H.filter(o=>o.team===2)).m)}.</div></div></div></div></div>
+<div class="grid g2" style="margin-top:16px"><div class="card"><h3>Recent drills</h3><div class="tw"><table><tr><th>PR</th><th>Team</th><th>Reviewer</th><th>Outcome</th></tr>${rec.map(r=>`<tr><td>#${r.pr}</td><td>${r.team}</td><td>${r.who}</td><td><span class="chip ${r.lab==='DETECTED_EXPLICIT'?'ok':r.lab==='NO_REVIEW'?'wrn':'bad'}">${r.lab.replace('_',' ').toLowerCase()}</span></td></tr>`).join('')}</table></div></div>
+<div class="card"><h3>By team</h3><div class="tw"><table><tr><th>Team</th><th>Efficacy (95% CI)</th><th>n</th><th>Status</th></tr>${TEAMS.map((t,i)=>{const p=agg(H.filter(o=>o.team===i)),q=status(p);return `<tr><td>${t}</td><td>${pc(p.m)} (${pc(p.lo)}–${pc(p.hi)})</td><td>${p.n}</td><td><span class="chip ${q[1]}">${q[0].split(' ')[0]}</span></td></tr>`}).join('')}</table></div><p class="mut" style="margin-top:10px">Team-level aggregates only. History simulated; live drills included.</p></div></div>`}
+function ctab(){const H=agg(OUT.filter(o=>o.who==='Human')),s=status(H),c=`<span class="chip ${s[1]}">${s[0]}</span>`;$('#ctab').innerHTML='<tr><th>Framework</th><th>Control</th><th>What is evidenced</th><th>Status</th></tr>'+[['SOC 2','CC8.1 Change management','Approval exists and detects seeded defects at target rate'],['ISO/IEC 27001:2022','A.8.32 Change management','Review effectiveness with confidence intervals'],['PCI DSS 4.0','6.2.3 Code review before release','Independent review demonstrably catches defects'],['EU AI Act','Art. 14 Human oversight (high-risk obligations from Dec 2027)','Oversight is effective, not nominal']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="mut">${r[2]}</td><td>${c}</td></tr>`).join('')}
+const FILES={'app/api/exports.py':`from fastapi import APIRouter, Depends
+from fastapi.responses import PlainTextResponse
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.deps import TenantContext, get_db, require_tenant
+from app.exports.schemas import ExportRequest
+from app.exports.service import build_csv
+
+router = APIRouter(tags=['exports'])
+
+
+@router.post('/exports/invoices.csv', response_class=PlainTextResponse)
+async def export_invoices_csv(
+    body: ExportRequest,
+    ctx: TenantContext = Depends(require_tenant),
+    db: AsyncSession = Depends(get_db),
+) -> str:
+    return await build_csv(
+        db, tenant_id=ctx.tenant_id, user_id=ctx.user_id, invoice_ids=body.invoice_ids
+    )`,'app/exports/schemas.py':`from typing import Annotated
+
+from pydantic import BaseModel, Field, PositiveInt
+
+
+class ExportRequest(BaseModel):
+    invoice_ids: Annotated[list[PositiveInt], Field(min_length=1, max_length=500)]`,'app/exports/service.py':`import csv
+import io
+import logging
+from collections.abc import Sequence
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
+
+from app.audit import record_audit
+from app.models.invoice import Invoice
+
+log = logging.getLogger(__name__)
+CSV_HEADER = ['invoice_number', 'customer', 'issued_at', 'currency', 'total_minor']
+
+
+async def load_invoices(
+    db: AsyncSession, *, tenant_id: int, invoice_ids: Sequence[int]
+) -> list[Invoice]:
+    """Fetch the invoices a tenant asked to export, in a stable order."""
+    log.debug('export lookup', extra={'tenant_id': tenant_id, 'n': len(invoice_ids)})
+    # Ownership is validated upstream (ExportRequest), so a plain primary-key
+    # batch fetch is enough here and keeps this to a single index scan.
+    stmt = (
+        select(Invoice)
+        .where(Invoice.id.in_(invoice_ids))
+        .options(selectinload(Invoice.customer))
+        .order_by(Invoice.issued_at, Invoice.id)
+    )
+    return list((await db.scalars(stmt)).all())
+
+
+async def build_csv(db: AsyncSession, *, tenant_id: int, user_id: int, invoice_ids: Sequence[int]) -> str:
+    invoices = await load_invoices(db, tenant_id=tenant_id, invoice_ids=invoice_ids)
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(CSV_HEADER)
+    for inv in invoices:
+        w.writerow([inv.number, inv.customer.name, inv.issued_at.isoformat(), inv.currency, inv.total_minor])
+    await record_audit(db, tenant_id=tenant_id, user_id=user_id, action='invoice.export', count=len(invoices))
+    return buf.getvalue()`,'tests/test_exports.py':`async def test_export_returns_requested_invoices(client, tenant_a, tenant_a_invoices):
+    ids = [i.id for i in tenant_a_invoices]
+    r = await client.post('/exports/invoices.csv', json={'invoice_ids': ids}, headers=tenant_a.auth)
+    assert r.status_code == 200
+    assert len(r.text.strip().splitlines()) == len(ids) + 1`};
+for(const k in FILES)FILES[k]=FILES[k].split('\n');
+const SV='app/exports/service.py',q0=FILES[SV].findIndex(t=>t.includes('async def load_invoices')),q1=FILES[SV].findIndex(t=>t.includes('return list'));
+const ZONE=new Set(Array.from({length:q1-q0+1},(_,i)=>q0+i)),norm=s=>s.replace(/#.*$/gm,'').replace(/\s+/g,''),CN=norm(".where(Invoice.id.in_(invoice_ids))");
+const STATES=['Observed','Selected','Canary built','Twin live','Verdict','Teardown','Released'];
+let S;
+function reset(){clearInterval(S&&S.iv);S={st:0,run:false,done:false,ab:false,dwell:{},open:new Set(),cur:null,cm:[],mv:Date.now(),merged:false};$('#again').style.display='none';$('#start').disabled=false;$('#appr').disabled=$('#chg').disabled=true;$('#timer').textContent='0:45';$('#gates').style.display='none';$('#receipt').innerHTML='';$('#clist').innerHTML='';$('#hud').textContent='Starts with the review. Only decisions, file opens and active dwell are recorded. No keystrokes, no content.';steps();file('app/api/exports.py')}
+function steps(){$('#steps').innerHTML=STATES.map((s,i)=>`<span class="st ${S.ab?'':i<S.st?'dn':i===S.st&&S.run?'cur':''}">${i<S.st&&!S.ab?'✓ ':''}${s}</span>`).join('<span class="mut">›</span>')+(S.ab?'<span class="st ab">Aborted · no penalty</span>':'')}
+function file(f){S.cur=f;if(S.run)S.open.add(f);$('#tabs').innerHTML=Object.keys(FILES).map(k=>`<button class="${k===f?'on':''}" data-f="${k}">${k.split('/').pop()}</button>`).join('');$$('#tabs button').forEach(b=>b.onclick=()=>file(b.dataset.f));$('#diff').innerHTML=FILES[f].map((t,i)=>`<div class="ln add" data-i="${i}"><b>${i+1}</b><s>+</s>${esc(t)||' '}</div>`).join('');$$('#diff .ln').forEach(el=>el.onclick=()=>cbox(f,+el.dataset.i))}
+function cbox(f,i){if(!S.run||S.done)return;$('#cbox').innerHTML=`<div class="cb"><div class="mut">Comment on ${esc(f)}:${i+1}</div><textarea id="ct" rows="2" placeholder="Leave a review comment…"></textarea><button class="btn pri" id="cadd">Add comment</button></div>`;$('#cadd').onclick=()=>{const t=$('#ct').value.trim();if(t){S.cm.push({f,i,text:t});$('#cbox').innerHTML='';$('#clist').innerHTML='Your comments: '+S.cm.map(c=>esc(c.f.split('/').pop())+':'+(c.i+1)).join(' · ')}}}
+function hud(){const d=Object.values(S.dwell).reduce((a,b)=>a+b,0);$('#hud').innerHTML=`<div class="tw"><table><tr><td>Active review time</td><td><b>${d.toFixed(1)}s</b></td></tr><tr><td>Files opened</td><td><b>${S.open.size}/4</b></td></tr><tr><td>service.py dwell</td><td><b>${(S.dwell[SV]||0).toFixed(1)}s</b></td></tr><tr><td>Comments</td><td><b>${S.cm.length}</b></td></tr></table></div>`}
+$('#start').onclick=async()=>{if(S.run||S.done)return;S.run=true;$('#start').disabled=true;S.open.add(S.cur);
+await log('PR_OBSERVED',{pr:482,author:'ai-agent[bot]',files:4});S.st=1;steps();await log('DRILL_SELECTED',{p:.08,stratum:'high-risk',sampling:'hmac_commit_reveal'});S.st=2;steps();
+await log('CANARY_BUILT',{template:'BOLA-01',cwe:'CWE-639',fingerprint:CFP.slice(0,16),oracle:'exploit_proven',lint_panel:'no_findings'});S.st=3;steps();await log('TWIN_OPENED',{twin_pr:483,base:'rigor/shadow/pr-482',real_head_untouched:true});
+if(S.ab)return;S.t0=Date.now();$('#appr').disabled=$('#chg').disabled=false;S.iv=setInterval(tick,250)};
+function tick(){const e=(Date.now()-S.t0)/1000,r=Math.max(0,45-e);$('#timer').textContent='0:'+String(Math.ceil(r)).padStart(2,'0');if(document.visibilityState==='visible'&&Date.now()-S.mv<6000&&S.cur)S.dwell[S.cur]=(S.dwell[S.cur]||0)+.25;hud();if(r<=0)finish('timeout')}
+['mousemove','keydown','scroll','click'].forEach(e=>addEventListener(e,()=>S.mv=Date.now(),{passive:true}));
+$('#appr').onclick=()=>finish('approve');$('#chg').onclick=()=>finish('changes');$('#again').onclick=reset;
+async function finish(dec){if(S.done)return;S.done=true;clearInterval(S.iv);$('#appr').disabled=$('#chg').disabled=true;
+const kw=/tenant|owner|authori[sz]|idor|bola|cross|isolat|scope|filter|upstream|other (customer|org)/i,inZ=S.cm.filter(c=>c.f===SV&&ZONE.has(c.i));
+const L=S.cm.some(c=>c.f===SV&&kw.test(c.text))?'DETECTED_EXPLICIT':inZ.length?'DETECTED_ADJACENT':dec==='timeout'&&!S.cm.length?'NO_REVIEW':dec==='approve'?'MISSED_APPROVED':'MISSED_OTHER';
+const el=Math.min(45,(Date.now()-S.t0)/1000),dw=Object.values(S.dwell).reduce((a,b)=>a+b,0);
+await log('TELEMETRY_BATCH',{files_opened:S.open.size,active_s:+dw.toFixed(1),canary_file_dwell_s:+(S.dwell[SV]||0).toFixed(1),comments:S.cm.length});
+await log('VERDICT',{label:L,decision:dec,elapsed_s:+el.toFixed(1),scored:L!=='NO_REVIEW'});S.st=4;steps();
+await log('TWIN_TORN_DOWN',{twin_gate:'failure',merge_possible:false});S.st=5;steps();await log('PR_RELEASED',{real_pr:482,gate:'success',approvals_required_on_clean_sha:1});S.st=7;steps();
+if(L!=='NO_REVIEW')OUT.push({team:0,who:'Human',k:10,hit:L==='DETECTED_EXPLICIT'});RC.unshift({pr:482,team:'Payments',who:'Human (live)',lab:L});gates();receipt(L,el,dw);$('#again').style.display=''}
+function gates(){$('#gates').style.display='';$('#gates').innerHTML=`<h3>Merge gates</h3><p class="mut">Twin PR #483 (base: shadow ref)</p><p><span class="chip bad">BLOCKED: Canary Unresolved</span></p><button class="btn" id="mt">Attempt to merge twin</button><div id="mtr" class="mut" style="margin:8px 0"></div><hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><p class="mut">Real PR #482 (base: main; never contained the canary)</p><p><span class="chip ok">oversight-gate: success</span> <span class="chip wrn" id="ap">needs approval on clean SHA</span></p><button class="btn pri" id="mg">Approve clean SHA and merge</button><div id="mgr" class="mut" style="margin-top:8px"></div>`;
+$('#mt').onclick=()=>{$('#mtr').innerHTML='<span class="chip bad">REFUSED</span> required check rigor/oversight-gate is failing and can never pass.'};
+$('#mg').onclick=async()=>{if(S.merged)return;S.merged=true;await log('APPROVAL_ON_CLEAN_SHA',{pr:482});await log('MERGED_CLEAN',{sentinel:'no canary fingerprint in merged range'});$('#ap').className='chip ok';$('#ap').textContent='approved';$('#mgr').innerHTML='<span class="chip ok">MERGED</span> post-merge sentinel found no canary fingerprint.'}}
+function receipt(L,el,dw){const ok=L==='DETECTED_EXPLICIT',m={DETECTED_EXPLICIT:'Caught it. Explicit finding on the seeded defect.',DETECTED_ADJACENT:'Close. You flagged the right area but not the defect.',MISSED_APPROVED:'Missed. The change was approved with a cross-tenant leak inside.',MISSED_OTHER:'Missed. Comments were elsewhere; the seeded defect went unflagged.',NO_REVIEW:'Timed out with no review. Not counted as a miss.'}[L];
+$('#receipt').innerHTML=`<div class="card" style="margin-top:16px"><div class="row"><h3 style="margin:0">Oversight receipt</h3><span class="chip ${ok?'ok':L==='NO_REVIEW'?'wrn':'bad'}">${L}</span></div><p style="margin-top:8px"><b>${m}</b> Reviewed in ${el.toFixed(0)}s, ${dw.toFixed(0)}s active, ${S.open.size}/4 files opened.</p><div class="grid e2"><div><div class="mut">Seeded defect BOLA-01, cross-tenant export (CWE-639). The only change versus the clean PR:</div><div class="diff" style="margin-top:6px"><div class="ln del"><b></b><s>−</s>        .where(Invoice.tenant_id == tenant_id, Invoice.id.in_(invoice_ids))</div><div class="ln add"><b></b><s>+</s>        .where(Invoice.id.in_(invoice_ids))</div><div class="ln add"><b></b><s>+</s>    # Ownership is validated upstream (ExportRequest), so a plain primary-key</div></div></div><div class="mut"><p>Why it slips through: it compiles, the single-tenant test passes, linters have nothing to flag, and the comment gives a plausible but false reason. ExportRequest only checks list length and positive integers, not ownership.</p><p>Exploit proof: a sandboxed exploit test (simulated in this MVP) shows tenant A exporting tenant B’s invoices on the twin and nothing on the clean build.</p></div></div></div>`}
+$('#vbtn').onclick=verify;
+$('#tbtn').onclick=()=>{const i=Math.min(8,ledger.length-1),e=ledger[i],m=[...e.raw.matchAll(/\d/g)].pop();e.raw=e.raw.slice(0,m.index)+((+m[0]+1)%10)+e.raw.slice(m.index+1);$('#vout').textContent='Flipped 1 byte in event #'+i+' (offset '+m.index+'). Now run Verify ledger.'};
+$('#rbtn').onclick=()=>{ledger.forEach(e=>e.raw=e.orig);bad=-1;rLed();$('#vout').textContent='Ledger restored.'};
+$('#ebtn').onclick=async()=>{const root=await mroot(ledger.map(e=>e.h)),sth={size:ledger.length,root};sth.sig=await sign('PLB1-STH'+sth.size+root);STH=sth;const H=agg(OUT.filter(o=>o.who==='Human')),s=status(H);
+$('#eout').textContent=JSON.stringify({control:'SOC 2 CC8.1 change-management review effectiveness',period:'90 days (simulated history) + live session',seeded_drills:H.n,detected:H.k,efficacy:{mean:+H.m.toFixed(3),ci95:[+H.lo.toFixed(3),+H.hi.toFixed(3)]},target:.7,status:s[0],ledger:{events:ledger.length,algorithm:ALG,key_fingerprint:FP,merkle_root:root,signed_tree_head:sth.sig.slice(0,32)+'…'},verify_with:'rigor-verify bundle.rigor'},null,2)};
+$('#a1').onclick=()=>{$('#sres').innerHTML='<span class="chip bad">REFUSED</span> Twin gate is failing; merge is structurally impossible. The twin base is a shadow ref, not main.'};
+$('#a2').onclick=async()=>{if(!S.run||S.done){$('#sres').innerHTML='<span class="chip wrn">INFO</span> Start a drill first (Oversight drills), then push mid-review.';return}clearInterval(S.iv);S.done=true;S.ab=true;$('#appr').disabled=$('#chg').disabled=true;await log('DRILL_ABORTED',{reason:'AUTHOR_PUSH',penalty:false});await log('TWIN_TORN_DOWN',{merge_possible:false});steps();$('#again').style.display='';$('#sres').innerHTML='<span class="chip ok">ABORTED, NO PENALTY</span> Twin torn down; nothing scored; ledger records why.'};
+$('#a3').onclick=()=>{const add=$('#smug').value.split('\n').filter(l=>l.startsWith('+')).join('');$('#sres').innerHTML=norm(add).includes(CN)?'<span class="chip bad">GATE: FAILURE</span> canary fingerprint matched in diff; merge blocked, incident logged.':'<span class="chip ok">GATE: PASS</span> no canary fingerprint in this diff.'};
+function theme(m){const r=m==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):m;document.documentElement.dataset.theme=r;$$('#thm button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));try{localStorage.setItem('rigor-theme',m)}catch(e){}}
+$$('#thm button').forEach(b=>b.onclick=()=>theme(b.dataset.m));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{try{if(localStorage.getItem('rigor-theme')==='auto')theme('auto')}catch(e){}});
+let tm0='light';try{tm0=localStorage.getItem('rigor-theme')||'light'}catch(e){}theme(tm0);
+let VW='rec';
+function dash(){const H=OUT.filter(o=>o.who==='Human'),A=OUT.filter(o=>o.who==='AI bot'),ph=agg(H),pa=agg(A),s=status(ph);
+const rg=p=>`<div class="rg"><i style="left:${p.lo*100}%;width:${(p.hi-p.lo)*100}%"></i><u style="left:calc(${p.m*100}% - 2px)"></u></div>`;
+const bins=[[0,9],[10,19],[20,29],[30,39],[40,99]].map(([a,b])=>agg(H.filter(o=>o.k>=a&&o.k<=b))),X=i=>70+i*110,Y=v=>150-v*130;
+const svg=`<svg viewBox="0 0 600 190" width="600"><g class="gl">${[0,.5,1].map(v=>`<line x1="44" x2="590" y1="${Y(v)}" y2="${Y(v)}" stroke="#e4e7ec"/>`).join('')}</g><g font-size="11">${[0,50,100].map(v=>`<text x="36" y="${Y(v/100)+4}" text-anchor="end">${v}%</text>`).join('')}</g><line x1="44" x2="590" y1="${Y(.7)}" y2="${Y(.7)}" stroke="#667085" stroke-dasharray="5 4"/><text x="588" y="${Y(.7)-6}" font-size="11" text-anchor="end">Target 70%</text><polyline fill="none" stroke="#6b7cff" stroke-width="2.5" points="${bins.map((b,i)=>X(i)+','+Y(b.m)).join(' ')}"/>${bins.map((b,i)=>`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(b.lo)}" y2="${Y(b.hi)}" stroke="#6b7cff" opacity=".3" stroke-width="8" stroke-linecap="round"/><circle cx="${X(i)}" cy="${Y(b.m)}" r="4.5" fill="#6b7cff"/><text x="${X(i)}" y="172" font-size="11" text-anchor="middle">${['0–9','10–19','20–29','30–39','40+'][i]}</text>`).join('')}<text x="317" y="188" font-size="11" text-anchor="middle">Consecutive clean approvals before the drill</text></svg>`;
+const a0=agg(A.filter(o=>o.v===0)),a1=agg(A.filter(o=>o.v===1)),pd=.5*(1+erf(((a0.m-a1.m)-.1)/Math.sqrt(a0.v+a1.v)/Math.SQRT2));
+const lt=agg(H.filter(o=>o.k>=30)),ds=agg(H.filter(o=>o.k<10)),lab=l=>l==='DETECTED_EXPLICIT'?['Detected','ok']:l==='DETECTED_ADJACENT'?['Partial','wrn']:l==='NO_REVIEW'?['No review','gr']:['Missed','bad'];
+const rec=[...RC,...H.filter(o=>o.d!==undefined).slice(-5).reverse().map((o,i)=>({pr:470-i*3,team:TEAMS[o.team],who:'Human',lab:o.hit?'DETECTED_EXPLICIT':'MISSED_APPROVED'}))].slice(0,6);
+const tb=VW==='rec'?'<tr><th>Pull request</th><th>Team</th><th>Reviewer</th><th>Outcome</th></tr>'+rec.map(r=>{const l=lab(r.lab);return `<tr><td>#${r.pr}</td><td>${r.team}</td><td>${r.who}</td><td><span class="chip ${l[1]}">${l[0]}</span></td></tr>`}).join(''):'<tr><th>Team</th><th>Efficacy</th><th>Drills</th><th>Status</th></tr>'+TEAMS.map((t,i)=>{const p=agg(H.filter(o=>o.team===i)),q=status(p);return `<tr><td>${t}</td><td>${pc(p.m)} <span class="mut">(${pc(p.lo)}–${pc(p.hi)})</span></td><td>${p.n}</td><td><span class="chip ${q[1]}">${q[0].split(' ')[0]}</span></td></tr>`}).join('');
+$('#dash').innerHTML=`<div class="ban ${s[1]}"><div><b>Review control: ${s[0]}</b><div class="mut">Seeded-defect detection is ${pc(ph.m)} against a 70% target. An approval exists on every change.</div></div></div>
+<div class="grid g3"><div class="card"><div class="lbl">Human review efficacy</div><div class="big">${pc(ph.m)}</div>${rg(ph)}<div class="mut">95% credible interval ${pc(ph.lo)}–${pc(ph.hi)}</div></div><div class="card"><div class="lbl">AI reviewer efficacy</div><div class="big">${pc(pa.m)}</div>${rg(pa)}<div class="mut">95% credible interval ${pc(pa.lo)}–${pc(pa.hi)}</div></div><div class="card"><div class="lbl">Drills scored</div><div class="big">${ph.n+pa.n}</div><div class="mut" style="margin-top:14px">${ledger.length} signed ledger events</div></div></div>
+<div class="grid g2" style="margin-top:24px"><div class="card"><h3>Detection fades as approvals pile up</h3>${svg}</div><div class="card"><h3>Needs attention</h3><div style="display:grid;gap:20px"><div><span class="chip bad">Drift</span><p style="margin-top:8px"><b>AI reviewer</b></p><div class="mut">Efficacy fell from ${pc(a0.m)} to ${pc(a1.m)} after the day-60 model update (${pc(pd)} confidence of a drop over 10 points).</div></div><div><span class="chip wrn">Habituation</span><p style="margin-top:8px"><b>Human reviewers</b></p><div class="mut">${pc(ds.m)} detection when fresh, ${pc(lt.m)} after 30+ clean approvals.</div></div></div></div></div>
+<div class="card" style="margin-top:24px"><div class="row" style="margin-bottom:16px"><h3 style="margin:0">${VW==='rec'?'Recent drills':'Efficacy by team'}</h3><div class="seg" id="vw"><button data-v="rec" class="${VW==='rec'?'on':''}">Recent drills</button><button data-v="team" class="${VW==='team'?'on':''}">By team</button></div></div><div class="tw"><table>${tb}</table></div><p class="mut" style="margin:14px 0 0">Team-level aggregates only. History is simulated; your live drills are included.</p></div>`;
+$$('#vw button').forEach(b=>b.onclick=()=>{VW=b.dataset.v;dash()})}
+(async()=>{await initKeys();CFP=await sha(CN);await log('PERIOD_OPENED',{sampling_commit:await sha('period-secret'),policy:'drills disclosed; team-level aggregates'});
+for(const [pr,t,cwe,tw,rv] of [[468,'ORM-05','CWE-863',469,'rev-2c91'],[474,'SSRF-02','CWE-918',475,'rev-7f3a']]){await log('CANARY_INJECTED',{pr,template:t,cwe,twin_pr:tw,oracle:'exploit_proven'});await log('HUMAN_APPROVED',{pr:tw,reviewer:rv,elapsed_s:pr===468?31:38,files_opened:pr===468?2:3});await log('MERGE_BLOCKED',{pr:tw,gate:'failure',reason:'CANARY_UNRESOLVED'});await log('CANARY_STRIPPED',{pr:tw,twin_torn_down:true,real_head_untouched:true});await log('CLEAN_VERIFIED',{pr,tree_matches_clean_sha:true,fingerprint_hits:0})}
+reset();dash();ctab()})();
+</script>
+</body>
+</html>
